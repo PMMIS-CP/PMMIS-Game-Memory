@@ -1,0 +1,54 @@
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * نشانگر سیستم روی همه‌ی عناصر تعاملی واقعی.
+ * `data-orb-native-cursor` یک نشانگر عمومی برای نواحی است که نباید
+ * نشانگر سفارشی اورب روی آن‌ها اعمال شود.
+ */
+.cursor-none [data-orb-native-cursor],
+.cursor-none [data-orb-native-cursor] * {
+  cursor: auto;
+}
+.cursor-none [data-orb-native-cursor] button,
+.cursor-none [data-orb-native-cursor] a,
+.cursor-none [data-orb-native-cursor] [role="button"],
+.cursor-none [data-orb-native-cursor] [role="switch"],
+.cursor-none [data-orb-native-cursor] input[type="range"] {
+  cursor: pointer;
+}
+.cursor-none [data-orb-native-cursor] input:not([type="range"]),
+.cursor-none [data-orb-native-cursor] textarea,
+.cursor-none [data-orb-native-cursor] select {
+  cursor: text;
+}
+
+.cursor-none button,
+.cursor-none a,
+.cursor-none [role="button"],
+.cursor-none [role="switch"],
+.cursor-none input[type="range"] {
+  cursor: pointer;
+}
+.cursor-none input:not([type="range"]),
+.cursor-none textarea,
+.cursor-none select {
+  cursor: text;
+}
+
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * در صفحه‌ی تنظیمات، دکمه‌ی پنل توسعه بالای نوار «شروع راند» می‌نشیند
+ * تا روی دکمه‌ی اصلی نیفتد. (در حالت عادی فقط یک دکمه‌ی قفل کوچک است.)
+ */
+[data-screen="settings"] [data-dev-panel-toggle] {
+  bottom: 6.5rem;
+}

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">"Game Memory"</string>
+    <string name="main_activity_title">"Game Memory"</string>
+</resources>

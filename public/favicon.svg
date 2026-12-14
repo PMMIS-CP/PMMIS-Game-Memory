@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Game Memory">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="82%">
+      <stop offset="0%" stop-color="#241a4d"/>
+      <stop offset="55%" stop-color="#10101a"/>
+      <stop offset="100%" stop-color="#07070a"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="180" y1="160" x2="860" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a5b4fc"/>
+      <stop offset="48%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+    <linearGradient id="core" x1="420" y1="360" x2="620" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312e81" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0b0b12" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="tiny" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="360" fill="url(#glow)" filter="url(#soft)"/>
+
+  <!-- orbit ring -->
+  <ellipse cx="512" cy="512" rx="368" ry="128" fill="none" stroke="#c4b5fd" stroke-opacity="0.22" stroke-width="6" transform="rotate(-24 512 512)"/>
+  <circle cx="806" cy="372" r="20" fill="#f0abfc" filter="url(#tiny)"/>
+  <circle cx="806" cy="372" r="11" fill="#f5d0fe"/>
+
+  <!-- sphere body -->
+  <circle cx="512" cy="512" r="272" fill="url(#core)" stroke="url(#line)" stroke-width="11"/>
+
+  <!-- latitudes -->
+  <g fill="none" stroke="url(#line)" stroke-width="7" stroke-linecap="round" opacity="0.92">
+    <ellipse cx="512" cy="512" rx="272" ry="86"/>
+    <ellipse cx="512" cy="512" rx="252" ry="176"/>
+    <ellipse cx="512" cy="512" rx="188" ry="246"/>
+  </g>
+
+  <!-- longitudes -->
+  <g fill="none" stroke="url(#line)" stroke-width="7" stroke-linecap="round" opacity="0.55">
+    <ellipse cx="512" cy="512" rx="86" ry="272"/>
+    <ellipse cx="512" cy="512" rx="176" ry="252"/>
+    <ellipse cx="512" cy="512" rx="246" ry="188"/>
+  </g>
+
+  <!-- equator emphasis -->
+  <ellipse cx="512" cy="512" rx="272" ry="46" fill="none" stroke="#e879f9" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- particles -->
+  <g fill="#e0e7ff">
+    <circle cx="420" cy="354" r="17"/>
+    <circle cx="664" cy="470" r="13"/>
+    <circle cx="596" cy="676" r="15"/>
+    <circle cx="330" cy="586" r="11"/>
+  </g>
+  <g fill="#f0abfc">
+    <circle cx="718" cy="640" r="10"/>
+    <circle cx="286" cy="438" r="9"/>
+  </g>
+</svg>

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/*
+ * طراحی پایه — تم تاریک پیش‌فرض با پشتیبانی آزمایشی از تم روشن.
+ * تمام رنگ‌های Tailwind v4 از متغیرهای CSS تغذیه می‌شوند؛ بنابراین
+ * با معکوس‌کردن مقیاس zinc در `[data-theme='light']`، سطح‌ها و متن‌ها
+ * بدون تغییر هر کامپوننت خوانا می‌مانند.
+ */
+
+@theme {
+  --font-sans: "Vazirmatn", "IRANSansX", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --app-bg: #09090b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  direction: rtl;
+  background-color: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0.14);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(255 255 255 / 0.24);
+}
+
+::selection {
+  background-color: rgb(99 102 241 / 0.35);
+  color: #fff;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+.stagger-1 { animation-delay: 60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * تم روشن — آزمایشی و فقط برای پنل توسعه.
+ * مقیاس zinc معکوس می‌شود تا متن/سطح‌ها خوانا بمانند.
+ */
+[data-theme="light"] {
+  color-scheme: light;
+  --app-bg: #f6f6f8;
+  --color-zinc-950: #f7f7f9;
+  --color-zinc-900: #ffffff;
+  --color-zinc-800: #f1f1f4;
+  --color-zinc-700: #e2e2e8;
+  --color-zinc-600: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-400: #52525b;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-200: #27272a;
+  --color-zinc-100: #18181b;
+}
